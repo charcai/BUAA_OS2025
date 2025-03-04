@@ -1,2 +1,4 @@
 #!/bin/bash
-sed -i  '' "s/\\b$2/\\b$3/g" "$1"
+CHAR=$2
+INT=$3
+sed -i '' "s/$CHAR/$INT/g" $1
