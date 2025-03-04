@@ -1,4 +1,5 @@
 #!/bin/bash
 CHAR=$2
 INT=$3
-sed -i '' "s/$CHAR/$INT/g" $1
+FILE=$1
+sed -i "s/$CHAR/$INT/g" "$FILE"
