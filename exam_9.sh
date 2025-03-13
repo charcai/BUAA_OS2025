@@ -9,5 +9,7 @@ then
 fi
 if [ $# -eq 2 ]
 then
-	sed -n "$1,$2p" stderr.txt
+	b=$2
+	b=$[$b-1]
+	sed -n "$1,$b p" stderr.txt
 fi
