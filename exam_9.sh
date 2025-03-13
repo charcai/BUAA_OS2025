@@ -5,9 +5,9 @@ then
 fi
 if [ $# -eq 1 ]
 then
-	sed "$1,\$p" stderr.txt
+	sed -n "$1,\$p" stderr.txt
 fi
 if [ $# -eq 2 ]
 then
-	sed "$1,$2p" stderr.txt
+	sed -n "$1,$2p" stderr.txt
 fi
