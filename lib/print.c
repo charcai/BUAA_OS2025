@@ -145,6 +145,29 @@ void vprintfmt(fmt_callback_t out, void *data, const char *fmt, va_list ap) {
 			s = (char *)va_arg(ap, char *);
 			print_str(out, data, s, width, ladjust);
 			break;
+		case 'k':
+		case 'K':
+			s = (char *)va_arg(ap, char*);
+			if(long_flag) {
+				num = va_arg(ap, long int);
+			}
+			else {
+				num = va_arg(ap, int);
+			}
+			
+			if(num < 0) {
+				neg_flag = 1;
+				num = -num;
+			}
+			else {
+				neg_flag = 0;
+			}
+
+			print_str(out, data, s, width, ladjust);
+			char arrow[] = " => ";
+			print_str(out, data, arrow, 4, 0);
+			print_num(out, data, num, 10, neg_flag, width, ladjust, padc, 0);
+			break;
 
 		case '\0':
 			fmt--;
