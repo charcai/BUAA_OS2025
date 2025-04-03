@@ -114,7 +114,7 @@
  */
 #define LIST_INSERT_AFTER(listelm, elm, field)                                                     \
 	do {    \
-		LIST_NEXT((listelm), field) = (elm);            \
+		           \
 		if(LIST_NEXT(listelm, field) == NULL) { \
 			LIST_NEXT((elm), field) = NULL;\
 		\
@@ -125,6 +125,7 @@
 			\
 		}\
 		(elm)->field.le_prev = &LIST_NEXT((listelm), field);\
+		LIST_NEXT((listelm), field) = (elm); \
 	} while (0)
 	/* Exercise 2.2: Your code here. */  
 
