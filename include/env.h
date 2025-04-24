@@ -51,6 +51,7 @@ struct Env {
 LIST_HEAD(Env_list, Env);
 TAILQ_HEAD(Env_sched_list, Env);
 extern struct Env *curenv;		     // the current env
+extern struct Env *lastenv;
 extern struct Env_sched_list env_sched_list; // runnable env list
 
 void env_init(void);

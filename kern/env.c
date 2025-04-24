@@ -9,6 +9,7 @@
 struct Env envs[NENV] __attribute__((aligned(PAGE_SIZE))); // All environments
 
 struct Env *curenv = NULL;	      // the current env
+struct Env *lastenv = NULL;
 static struct Env_list env_free_list; // Free list
 
 // Invariant: 'env' in 'env_sched_list' iff. 'env->env_status' is 'RUNNABLE'.
@@ -480,6 +481,10 @@ void env_run(struct Env *e) {
 	 */
 	if (curenv) {
 		curenv->env_tf = *((struct Trapframe *)KSTACKTOP - 1);
+	}
+
+	if (e->env_pri) {
+		lastenv = e;
 	}
 
 	/* Step 2: Change 'curenv' to 'e'. */

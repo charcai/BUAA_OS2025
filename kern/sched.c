@@ -20,14 +20,44 @@ void schedule(int yield) {
 
 	/* (1) 遍历 env_edf_sched_list，如果进程进入了新的运行周期（可通过 clock == env_period_deadline 判断），则更新 env_period_deadline，并将 env_runtime_left 设置为 env_edf_runtime。 */
 	/* 在此实现你的代码 */
-
+	struct Env *env;
+	LIST_FOREACH(env, &env_edf_sched_list, env_edf_sched_link) {
+		if(clock == env->env_period_deadline) {
+			env->env_period_deadline += env->env_edf_period;
+			env->env_runtime_left = env -> env_edf_runtime;
+		}
+	}
+	
 	/* (2) 遍历 env_edf_sched_list，选取 env_runtime_left 大于 0 且 env_period_deadline 最小的进程调度（若相同，则选择 env_id 最小的进程）。如果不存在这样的进程，则不进行调度。 */
 	/* 在此实现你的代码 */
-
+	u_int minddl = ((0x7fffffff) << 1) | 1;
+	u_int minid = ((0x7fffffff) << 1) | 1;
+	LIST_FOREACH(env, &env_edf_sched_list, env_edf_sched_link) {
+		if(env->env_runtime_left <= 0) {
+			continue;
+		}
+		if(env->env_period_deadline <= minddl) {
+			minddl = env->env_period_deadline;
+		}
+	}
+	if(minddl != (((0x7fffffff) << 1) | 1)) {
+		LIST_FOREACH(env, &env_edf_sched_list, env_edf_sched_link) {
+			if(env->env_runtime_left > 0 && env->env_period_deadline == minddl) {
+				minid = env->env_id < minid? env->env_id : minid;
+			}
+		}
+		LIST_FOREACH(env, &env_edf_sched_list, env_edf_sched_link) {
+			if(env->env_id == minid) {
+				env->env_runtime_left--;
+				env_run(env);
+				break;
+			}
+		}
+	}
 
 	/* (3) 使用课下实现的 RR 算法调度 env_sched_list 中的进程。 */
 	static int count = 0; // remaining time slices of current env
-	struct Env *e = curenv; // 请根据提示修改这行代码
+	struct Env *e = lastenv; // 请根据提示修改这行代码
 
 	/* We always decrease the 'count' by 1.
 	 *
