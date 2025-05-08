@@ -16,6 +16,10 @@ u_int syscall_getenvid(void) {
 	return msyscall(SYS_getenvid);
 }
 
+int syscall_get_parent_envid(void) {
+
+}
+
 void syscall_yield(void) {
 	msyscall(SYS_yield);
 }
