@@ -56,9 +56,9 @@ int sys_get_ppid(void) {
 	if(curenv->env_parent_id == 0) {
 		return 0;
 	}
-	struct Env *penv;
-	try(envid2env(curenv->env_parent_id, &penv, 1));
-	return penv->env_id;
+	else {
+		return curenv->env_parent_id；
+	}
 }
 
 /* Overview:
