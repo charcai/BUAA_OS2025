@@ -17,7 +17,7 @@ u_int syscall_getenvid(void) {
 }
 
 int syscall_get_parent_envid(void) {
-
+	return msyscall(SYS_get_ppid);
 }
 
 void syscall_yield(void) {

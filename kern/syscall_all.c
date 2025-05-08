@@ -46,8 +46,16 @@ u_int sys_getenvid(void) {
 	return curenv->env_id;
 }
 
+/* Overview:
+ *  This function provides the environment id of current process's parent process.
+ *
+ * Post-Condition:
+ *  return the parent environment id
+ */
 int sys_get_ppid(void) {
-
+	struct Env *penv;
+	try(envid2env(curenv->env_id, &penv, 1));
+	return penv->env_id;
 }
 
 /* Overview:
