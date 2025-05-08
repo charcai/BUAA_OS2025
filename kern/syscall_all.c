@@ -57,7 +57,7 @@ int sys_get_ppid(void) {
 		return 0;
 	}
 	else {
-		return curenv->env_parent_id；
+		return curenv->env_parent_id;
 	}
 }
 
