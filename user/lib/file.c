@@ -20,7 +20,7 @@ struct Dev devfile = {
 };
 
 int find(const char *path, const char *name, struct Find_res *res) {
-	return 0;
+	return fsipc_find(path, name, res);
 }
 
 // Overview:

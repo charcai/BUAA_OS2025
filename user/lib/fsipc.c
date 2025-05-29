@@ -99,6 +99,20 @@ int fsipc_close(u_int fileid) {
 }
 
 // Overview:
+//  Find file for Lab 5 Exam
+int fsipc_find(const char *path, const char *name, struct Find_res *res) {
+	if (strlen(path) == 0 || strlen(path) > MAXPATHLEN) {
+	    	return -E_BAD_PATH;
+	}
+	struct Fsreq_find *req = (struct Fsreq_find *)fsipcbuf;
+	strcpy((char *)req->req_path, path);
+	strcpy((char *)req->req_name, name);
+
+	int r = fsipc(FSREQ_FIND, req, res, 0);
+	return r;
+}
+
+// Overview:
 //  Ask the file server to mark a particular file block dirty.
 int fsipc_dirty(u_int fileid, u_int offset) {
 	struct Fsreq_dirty *req;

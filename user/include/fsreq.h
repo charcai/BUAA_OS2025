@@ -11,6 +11,7 @@ enum {
 	FSREQ_MAP,
 	FSREQ_SET_SIZE,
 	FSREQ_CLOSE,
+	FSREQ_FIND,
 	FSREQ_DIRTY,
 	FSREQ_REMOVE,
 	FSREQ_SYNC,
@@ -34,6 +35,11 @@ struct Fsreq_set_size {
 
 struct Fsreq_close {
 	int req_fileid;
+};
+
+struct Fsreq_find {
+    	char req_path[MAXPATHLEN];
+    	char req_name[MAXNAMELEN];
 };
 
 struct Fsreq_dirty {

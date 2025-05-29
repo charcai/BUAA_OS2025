@@ -28,6 +28,7 @@ int file_remove(char *path);
 int file_dirty(struct File *f, u_int offset);
 void file_flush(struct File *);
 
+int find_files(const char *path, const char *name, struct Find_res *res);
 void fs_init(void);
 void fs_sync(void);
 extern uint32_t *bitmap;
