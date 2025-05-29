@@ -441,20 +441,19 @@ int sys_cgetc(void) {
 	return ch;
 }
 
-static inline int is_illegal_dev_range(u_long pa, u_int len) {
-	if(len == 0) {
-		return 0;
-	}
-	if(pa >= 0x180003f8 && pa + len < 0x18000418) {
-		return 0;
-	}
-	if(pa >= 0x180001f0 && pa + len < 0x180001f8) {
-		return 0;
-	}
-	return 1;
-}
 
-/*int valid_addr_space_num = 2;
+static inline int is_illegal_dev_range(u_long pa, u_int len) {
+	if(pa >= 0x180003f8 && pa + len <= 0x18000418) {
+		return 0;
+	}
+	if(pa >= 0x180001f0 && pa + len <= 0x180001f8) {
+		return 0;
+	}
+	return -E_INVAL;
+}
+/*
+
+int valid_addr_space_num = 2;
 unsigned int valid_addr_start[2] = {0x180003f8, 0x180001f0};
 unsigned int valid_addr_end[2] = {0x180003f8 + 0x20, 0x180001f8};
 static inline int is_illegal_dev_range(u_long pa, u_long len) {
@@ -510,19 +509,19 @@ int sys_write_dev(u_int va, u_int pa, u_int len) {
 	if(is_illegal_dev_range(pa, len)) {
 		return -E_INVAL;
 	}
-	/*if(va % len != 0) {
+	if(va % len != 0) {
 		return -E_INVAL;
-	}*/
+	}
 		
 	switch(len) {
 		case 4:
-			iowrite32(*(uint32_t *)va, pa);
+			iowrite32(*(uint32_t *)va, (u_long)pa);
 			return 0;
 		case 2:
-			iowrite16(*(uint16_t *)va, pa);
+			iowrite16(*(uint16_t *)va, (u_long)pa);
 			return 0;
 		case 1:
-			iowrite8(*(uint8_t *)va, pa);
+			iowrite8(*(uint8_t *)va, (u_long)pa);
 			return 0;
 		default:
 			return -E_INVAL;
@@ -552,9 +551,10 @@ int sys_read_dev(u_int va, u_int pa, u_int len) {
 	if(is_illegal_dev_range(pa, len)) {
 		return -E_INVAL;
 	}
-	/*if(va % len != 0) {
+	if(va % len != 0) {
 		return -E_INVAL;
-	}*/
+	}
+	/*
 	switch(len) {
 		case 4:
 			*(uint32_t *)va = ioread32(pa);
@@ -568,6 +568,17 @@ int sys_read_dev(u_int va, u_int pa, u_int len) {
 		default:
 			return -E_INVAL;
 	}
+			*/
+	if (len == 4) {
+		*(uint32_t *)va = ioread32(pa);
+	} else if (len == 2) {
+		*(uint16_t *)va = ioread16(pa);
+	} else if (len == 1) {
+		*(uint8_t *)va = ioread8(pa);
+	} else {
+		return -E_INVAL;
+	}
+	return 0;
 }
 
 void *syscall_table[MAX_SYSNO] = {
